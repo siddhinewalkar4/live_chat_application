@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Live Chat</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #e9eef5;
+        }
+
+        .chat {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            background: #2563eb;
+            color: white;
+            padding: 18px;
+            margin: 0;
+            text-align: center;
+        }
+
+        #messages {
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            max-width: 85%;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            background: #dbeafe;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .support {
+            background: #eeeeee;
+            margin-right: auto;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 0;
+            }
+
+            .chat {
+                margin: 0;
+                width: 100%;
+                min-height: 100vh;
+                border-radius: 0;
+            }
+
+            #messages {
+                min-height: 60vh;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="chat">
+
+        <h2>Customer Live Chat</h2>
+
+        <div id="messages" aria-live="polite">
+
+            <div class="msg support">
+                Support: Hello! How can we help you?
+            </div>
+
+        </div>
+
+        <form id="chatForm">
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type a message..."
+                required
+            >
+
+            <button type="submit">Send</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        // Select HTML elements
+
+        const form = document.getElementById("chatForm");
+
+        const input = document.getElementById("messageInput");
+
+        const messages = document.getElementById("messages");
+
+
+        // Handle form submission
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const text = input.value.trim();
+
+            // Check empty input
+
+            if (!text) {
+                return;
+            }
+
+
+            // Create user message
+
+            const userMsg = document.createElement("div");
+
+            userMsg.className = "msg user";
+
+            userMsg.textContent = "You: " + text;
+
+            messages.appendChild(userMsg);
+
+
+            // Create automatic support reply
+
+            const reply = document.createElement("div");
+
+            reply.className = "msg support";
+
+            const lowerText = text.toLowerCase();
+
+
+            // Different replies based on user message
+
+            if (
+                lowerText.includes("hello") ||
+                lowerText.includes("hi")
+            ) {
+
+                reply.textContent =
+                    "Support: Hello! How can I help you?";
+
+            }
+
+            else if (lowerText.includes("help")) {
+
+                reply.textContent =
+                    "Support: Sure! What do you need help with?";
+
+            }
+
+            else if (lowerText.includes("thank")) {
+
+                reply.textContent =
+                    "Support: You're welcome!";
+
+            }
+
+            else if (lowerText.includes("bye")) {
+
+                reply.textContent =
+                    "Support: Goodbye! Have a nice day.";
+
+            }
+
+            else if (lowerText.includes("price")) {
+
+                reply.textContent =
+                    "Support: Please tell us which product you are interested in.";
+
+            }
+
+            else if (lowerText.includes("order")) {
+
+                reply.textContent =
+                    "Support: Please share your order details.";
+
+            }
+
+            else {
+
+                reply.textContent =
+                    "Support: Thank you. We will assist you shortly.";
+
+            }
+
+
+            // Display support reply
+
+            messages.appendChild(reply);
+
+
+            // Scroll to latest message
+
+            messages.scrollTop = messages.scrollHeight;
+
+
+            // Clear input field
+
+            input.value = "";
+
+            input.focus();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
